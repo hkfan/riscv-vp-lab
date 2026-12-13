@@ -19,10 +19,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gcc-riscv64-unknown-elf qemu-system-misc
 
-      - name: Assemble and Link
-        run: |
-	  cd week01/boot
-          make
+      - name: Build Binary
+        run: make -C week01/boot
 
       - name: Run QEMU Smoke Test
         run: |
@@ -30,4 +28,4 @@ jobs:
             -machine virt \
             -bios none \
             -nographic \
-            -kernel boot.elf
+            -kernel week01/boot/boot.elf
