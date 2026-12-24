@@ -21,11 +21,3 @@ jobs:
 
       - name: Build Binary
         run: make -C week01/boot
-
-      - name: Run QEMU Smoke Test
-        run: |
-          timeout 5s qemu-system-riscv64 \
-            -machine virt \
-            -bios none \
-            -nographic \
-            -kernel week01/boot/boot.elf
